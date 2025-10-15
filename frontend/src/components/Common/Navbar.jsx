@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Logo from "./Logo";
 import { Search, User, ShoppingCart, Heart, Menu, X } from "lucide-react";
 
@@ -7,9 +7,9 @@ const Navbar = () => {
 
   const navitems = [
     { name: "Home", link: "/" },
-    { name: "Men", link: "/" },
-    { name: "Women", link: "/" },
-    { name: "Shop", link: "/" },
+    { name: "Men", link: "/products" },
+    { name: "Women", link: "/products" },
+    { name: "Unisex", link: "/products" },
     { name: "Pages", link: "/" },
     { name: "Contact", link: "/" },
   ];
@@ -21,9 +21,21 @@ const Navbar = () => {
     { name: "Cart", icon: ShoppingCart },
   ];
 
+   useEffect(() => {
+    if (openNav) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [openNav]);
+
   return (
     <div className="w-full bg-white shadow-sm">
-      <div className="container mx-auto flex justify-between items-center py-3 px-4">
+      <div className=" mx-auto flex justify-between items-center py-3 px-4">
         {/* Logo */}
         <Logo />
         {/* Desktop Navigation */}
@@ -41,16 +53,19 @@ const Navbar = () => {
         </ul>
 
         {/* Icons (Always visible) */}
-        <div className="hidden md:flex space-x-4">
-          {logos.map((logo, index) => {
-            const Icon = logo.icon;
-            return (
-              <a href="#" key={index}>
-                <Icon className="w-6.5 h-6.5 p-0.5 text-black cursor-pointer  hover:bg-gray-200 border rounded-lg border-none transition" />
-              </a>
-            );
-          })}
-        </div>
+        <div className='flex gap-4 hidden md:flex'>
+                    {logos.map((item, index) => {
+                        const Icon = item.icon;
+                        return (
+                            <a
+                                key={item.name}
+                                className='cursor-pointer text-black text-lg border-none rounded-lg hover:bg-gray-200 p-1 0'
+                                href='#'>
+                                <Icon />
+                            </a>
+                        );
+                    })}
+                </div>
 
         {/* Mobile Menu Button */}
         <button
@@ -63,8 +78,9 @@ const Navbar = () => {
 
       {/* Mobile Navigation */}
       {openNav && (
-        <div className="md:hidden bg-white border-t ">
-          <ul className="flex flex-col items-center py-4 space-y-4">
+        
+        <div className="fixed inset-x-0 z-50 md:hidden bg-white border-t">
+          <ul className="flex flex-col items-center py-4 space-y-4 ">
             {navitems.map((item) => (
               <li key={item.name}>
                 <a

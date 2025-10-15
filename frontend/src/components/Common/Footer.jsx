@@ -10,7 +10,7 @@ const Footer = () => {
           {/* Logo + About */}
           <div>
             <h2 className="text-2xl font-extrabold text-white tracking-wide">
-              ShopNest
+              CasuallyCoded
             </h2>
             <p className="mt-4 text-sm text-gray-400 leading-relaxed">
               Your go-to fashion store for Men, Women & Unisex collections.
@@ -72,11 +72,11 @@ const Footer = () => {
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="w-full px-4 py-2 rounded-l-lg focus:outline-none text-gray-900 shadow-sm focus:ring-2 focus:ring-white"
+                className="w-full px-4 py-2 rounded-l-lg bg-white focus:outline-none text-gray-900 shadow-sm focus:ring-2 "
               />
               <button
                 type="submit"
-                className="px-5 py-2 bg-white text-gray-900 font-semibold rounded-r-lg hover:bg-gray-200 transition"
+                className="px-5 py-2 cursor-pointer bg-white text-gray-900 font-semibold rounded-r-lg hover:bg-gray-200 transition"
               >
                 Subscribe
               </button>
@@ -86,7 +86,7 @@ const Footer = () => {
 
         {/* Bottom Section */}
         <div className="mt-8 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
-          <p>© {new Date().getFullYear()} ShopNest. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} CasuallyCoded. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="hover:text-white transition">
               <Facebook className="w-5 h-5" />

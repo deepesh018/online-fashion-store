@@ -1,5 +1,5 @@
 import React from 'react'
-import Image02 from "../../assets/Home/hero_img2.jpg";
+import Image02 from "../../../assets/images/hero_img2.jpg";
 
 
 const Slide02 = () => {

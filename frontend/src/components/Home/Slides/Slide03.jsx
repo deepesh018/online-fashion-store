@@ -1,5 +1,5 @@
 import React from 'react'
-import Image04 from "../../assets/Home/hero_img4.jpg";
+import Image04 from "../../../assets/images/hero_img4.jpg";
 
 
 const Slide03 = () => {
@@ -11,8 +11,8 @@ const Slide03 = () => {
                         src={Image04}
                         alt="Hero Image"
                         className="w-full  md:h-[600px]  object-cover rounded-lg" />
-
                 </div>
+                
             </div>
         </div>
     )

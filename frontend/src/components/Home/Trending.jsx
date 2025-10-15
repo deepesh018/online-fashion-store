@@ -8,7 +8,7 @@ const Trending = () => {
             href: '#',
             imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-01-related-product-01.jpg',
             imageAlt: "Front of men's Basic Tee in black.",
-            price: '$35',
+            price: '395',
             color: 'Black',
         },
         {
@@ -17,7 +17,7 @@ const Trending = () => {
             href: '#',
             imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-01-related-product-02.jpg',
             imageAlt: "Front of men's Basic Tee in white.",
-            price: '$35',
+            price: '355',
             color: 'Aspen White',
         },
         {
@@ -26,7 +26,7 @@ const Trending = () => {
             href: '#',
             imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-01-related-product-03.jpg',
             imageAlt: "Front of men's Basic Tee in dark gray.",
-            price: '$35',
+            price: '395',
             color: 'Charcoal',
         },
         {
@@ -35,7 +35,7 @@ const Trending = () => {
             href: '#',
             imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-01-related-product-04.jpg',
             imageAlt: "Front of men's Artwork Tee in peach with white and brown dots forming an isometric cube.",
-            price: '$35',
+            price: '395',
             color: 'Iso Dots',
         },
         {
@@ -44,7 +44,7 @@ const Trending = () => {
             href: '#',
             imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-01-related-product-02.jpg',
             imageAlt: "Front of men's Basic Tee in white.",
-            price: '$35',
+            price: '395',
             color: 'Aspen White',
         },
         {
@@ -53,7 +53,7 @@ const Trending = () => {
             href: '#',
             imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-01-related-product-03.jpg',
             imageAlt: "Front of men's Basic Tee in dark gray.",
-            price: '$35',
+            price: '355',
             color: 'Charcoal',
         },
         {
@@ -62,7 +62,7 @@ const Trending = () => {
             href: '#',
             imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-01-related-product-04.jpg',
             imageAlt: "Front of men's Artwork Tee in peach with white and brown dots forming an isometric cube.",
-            price: '$35',
+            price: '395',
             color: 'Iso Dots',
         },
         {
@@ -71,17 +71,15 @@ const Trending = () => {
             href: '#',
             imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-01-related-product-01.jpg',
             imageAlt: "Front of men's Basic Tee in black.",
-            price: '$35',
+            price: '355',
             color: 'Black',
         },
     ]
     return (
         <section className="relative w-full flex">
         
-            <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-24 lg:max-w-7xl ">
-                <h2 className="text-2xl font-bold tracking-tight text-gray-900 text-center">Trending Products</h2>
-
-                <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+            <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 -24 lg:max-w-7xl ">
+                <div className="mt-0 md:mt-6 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
                     {products.map((product) => (
                         <div key={product.id} className="group relative">
                             <img
@@ -99,7 +97,7 @@ const Trending = () => {
                                     </h3>
                                     <p className="mt-1 text-sm text-gray-500">{product.color}</p>
                                 </div>
-                                <p className="text-sm font-medium text-gray-900">{product.price}</p>
+                                <p className="text-sm font-medium text-gray-900">&#8377; {product.price}</p>
                             </div>
                         </div>
                     ))}

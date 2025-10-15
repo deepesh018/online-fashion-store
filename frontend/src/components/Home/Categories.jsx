@@ -1,24 +1,27 @@
 import React from 'react'
-import fashion_01 from "../assets/Home/men_fashion.jpg";
-import fashion_02 from "../assets/Home/women_fashion.jpg";
-import fashion_03 from "../assets/Home/unisex_fashion.jpg";
+import fashion_01 from "../../assets/images/men_fashion.jpg";
+import fashion_02 from "../../assets/images/women_fashion.jpg";
+import fashion_03 from "../../assets/images/unisex_fashion.jpg";
 
-const Accessories = () => {
+const Categories = () => {
   const cardItems = [
     {
       name: "MEN'S",
       btnText: "Shop Now",
-      img: fashion_01
+      img: fashion_01,
+      link: "/products"
     },
     {
       name: "WOMEN'S",
       btnText: "Shop Now",
-      img: fashion_02
+      img: fashion_02,
+      link: "/products"
     },
     {
       name: "UNISEX",
       btnText: "Shop Now",
-      img: fashion_03
+      img: fashion_03,
+      link: "/products"
     },
   ]
 
@@ -38,7 +41,7 @@ const Accessories = () => {
             <div className="relative z-10 flex flex-col items-center justify-center h-full text-white">
               <h2 className="text-xl font-bold mb-3">{item.name}</h2>
               <button className="px-4 py-2 bg-white text-black rounded hover:bg-gray-200 cursor-pointer transition">
-                {item.btnText}
+                <a href={item.link}>{item.btnText}</a>             
               </button>
             </div>
           </div>
@@ -48,4 +51,4 @@ const Accessories = () => {
   )
 }
 
-export default Accessories
+export default Categories

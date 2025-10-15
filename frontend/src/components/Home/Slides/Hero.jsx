@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
-import Slide01 from "../components/Home/Slide01";
-import Slide02 from "../components/Home/Slide02";
-import Slide03 from "../components/Home/Slide03";
+import Slide01 from "./Slide01"; 
+import Slide02 from "./Slide02"; 
+import Slide03 from "./Slide03"; 
+import Carousel from "../Carousel";
 
 const Hero = () => {
   const slides = [Slide01, Slide02, Slide03];
