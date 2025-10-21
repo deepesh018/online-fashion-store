@@ -10,7 +10,7 @@ const products = [
     name: "Line-Pattern Zipper Sweatshirt",
     category: "Sweatshirt",
     price: 200,
-    gender: "Male",
+    gender: "Men",
     tag: "NEW",
     image: "https://via.placeholder.com/400x500?text=Sweatshirt+1",
   },
@@ -27,7 +27,7 @@ const products = [
     name: "Brooklyn NYC Sweatshirt",
     category: "Sweatshirt",
     price: 200,
-    gender: "Female",
+    gender: "Women",
     tag: "BEST SELLER",
     image: "https://via.placeholder.com/400x500?text=Sweatshirt+3",
   },
@@ -35,8 +35,8 @@ const products = [
     id: 4,
     name: "Basic Orange",
     category: "Jacket",
-    price: 200,
-    gender: "Male",
+    price: 400,
+    gender: "Men",
     tag: "HOT PROMO",
     image: "https://via.placeholder.com/400x500?text=Sweatshirt+4",
   },
@@ -44,7 +44,7 @@ const products = [
     id: 5,
     name: "Flowers Printed Sweatshirt",
     category: "Oversized",
-    price: 200,
+    price: 300,
     gender: "Unisex",
     image: "https://via.placeholder.com/400x500?text=Sweatshirt+5",
   },
@@ -52,6 +52,24 @@ const products = [
 
 const ProductListing = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  // ✅ Filter states
+  const [selectedGenders, setSelectedGenders] = useState([]);
+  const [selectedTypes, setSelectedTypes] = useState([]);
+  const [selectedStyles, setSelectedStyles] = useState([]);
+  const [maxPrice, setMaxPrice] = useState(5000);
+
+  // ✅ Filtering logic
+  const filteredProducts = products.filter((product) => {
+    const genderMatch =
+      selectedGenders.length === 0 || selectedGenders.includes(product.gender);
+    const typeMatch =
+      selectedTypes.length === 0 || selectedTypes.includes(product.category);
+    const styleMatch =
+      selectedStyles.length === 0 || selectedStyles.includes(product.category);
+    const priceMatch = product.price <= maxPrice;
+    return genderMatch && typeMatch && styleMatch && priceMatch;
+  });
 
   return (
     <div>
@@ -61,6 +79,14 @@ const ProductListing = () => {
         <SidebarFilter
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
+          selectedGenders={selectedGenders}
+          setSelectedGenders={setSelectedGenders}
+          selectedTypes={selectedTypes}
+          setSelectedTypes={setSelectedTypes}
+          selectedStyles={selectedStyles}
+          setSelectedStyles={setSelectedStyles}
+          maxPrice={maxPrice}
+          setMaxPrice={setMaxPrice}
         />
 
         {/* Main Content */}
@@ -78,23 +104,22 @@ const ProductListing = () => {
               <h2 className="text-2xl font-bold">Our Products</h2>
             </div>
 
-            <select
-              className="border border-gray-300 rounded-2xl px-4 py-2 text-sm font-medium shadow-sm focus:outline-none  focus:border-gray-400 bg-white text-gray-700 transition duration-200"
-            >
-              <option className="bg-white text-gray-700">Sort by: Most Popular</option>
-              <option className="bg-white text-gray-700">Price: Low to High</option>
-              <option className="bg-white text-gray-700">Price: High to Low</option>
+            <select className="border border-gray-300 rounded-2xl px-4 py-2 text-sm font-medium shadow-sm bg-white text-gray-700">
+              <option>Sort by: Most Popular</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
             </select>
-
-
-
           </div>
 
           {/* Product Grid */}
-          <div className=" grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {filteredProducts.length > 0 ? (
+              filteredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))
+            ) : (
+              <p className="text-gray-500">No products match your filters.</p>
+            )}
           </div>
         </main>
       </div>
